@@ -1,26 +1,29 @@
+import { useLocale } from "../i18n/context";
 import { Users, Building2, Award, Target } from "lucide-react";
 
 export function Statistics() {
+  const { locale, t } = useLocale();
+  const formatNumber = new Intl.NumberFormat(locale);
   const stats = [
     {
       icon: Users,
-      number: "25,000+",
-      label: "Lives Impacted",
+      number: formatNumber.format(25000) + "+",
+      label: t.lives,
     },
     {
       icon: Building2,
-      number: "75+",
-      label: "Active Projects",
+      number: formatNumber.format(75) + "+",
+      label: t.projects,
     },
     {
       icon: Award,
-      number: "12",
-      label: "Years of Service",
+      number: formatNumber.format(12),
+      label: t.years,
     },
     {
       icon: Target,
-      number: "98%",
-      label: "Program Success Rate",
+      number: new Intl.NumberFormat(locale, { style: "percent" }).format(0.98),
+      label: t.successRate,
     },
   ];
 
@@ -29,10 +32,10 @@ export function Statistics() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl mb-4" style={{ color: "var(--charity-dark-plum)" }}>
-            Our Achievements
+            {t.achievements}
           </h2>
           <p className="text-lg max-w-3xl mx-auto" style={{ color: "var(--charity-text-secondary)" }}>
-            Numbers that reflect our commitment to making a difference
+            {t.achievementsIntro}
           </p>
         </div>
 
@@ -49,7 +52,7 @@ export function Statistics() {
                 <stat.icon size={28} style={{ color: "var(--charity-plum)" }} />
               </div>
               <div className="text-3xl mb-2" style={{ color: "var(--charity-dark-plum)" }}>
-                {stat.number}
+                <bdi>{stat.number}</bdi>
               </div>
               <div style={{ color: "var(--charity-text-secondary)" }}>
                 {stat.label}

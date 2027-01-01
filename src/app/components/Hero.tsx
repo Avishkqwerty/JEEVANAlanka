@@ -1,26 +1,20 @@
+import { useLocale } from "../i18n/context";
 export function Hero() {
-  const scrollToDonate = () => {
-    const element = document.getElementById("donate");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+  const { t } = useLocale();
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "var(--charity-warm-white)" }}>
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h1 className="text-4xl md:text-5xl leading-tight" style={{ color: "var(--charity-dark-plum)" }}>
-              Transforming Lives Through Compassion and Action
+              {t.heroTitle}
             </h1>
             <p className="text-lg leading-relaxed" style={{ color: "var(--charity-text-secondary)" }}>
-              Jeewana Lanka Foundation is dedicated to empowering communities across Sri Lanka through education,
-              healthcare, and sustainable development programs.
+              {t.heroText}
             </p>
             <div className="flex flex-wrap gap-4">
-              <button
-                onClick={scrollToDonate}
+              <a
+                href="#donate"
                 className="px-8 py-3 rounded-lg text-white transition-all"
                 style={{
                   backgroundColor: "var(--charity-plum)",
@@ -33,13 +27,10 @@ export function Hero() {
                   e.currentTarget.style.backgroundColor = "var(--charity-plum)";
                 }}
               >
-                Donate Now
-              </button>
-              <button
-                onClick={() => {
-                  const element = document.getElementById("about");
-                  if (element) element.scrollIntoView({ behavior: "smooth" });
-                }}
+                {t.donateNow}
+              </a>
+              <a
+                href="#about"
                 className="px-8 py-3 rounded-lg transition-all"
                 style={{
                   backgroundColor: "var(--charity-warm-white)",
@@ -53,14 +44,14 @@ export function Hero() {
                   e.currentTarget.style.backgroundColor = "var(--charity-warm-white)";
                 }}
               >
-                Learn More
-              </button>
+                {t.learn}
+              </a>
             </div>
           </div>
           <div className="relative">
             <img
               src="https://images.unsplash.com/photo-1758599668429-121d54188b9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWlsaW5nJTIweW91dGglMjB2b2x1bnRlZXJzfGVufDF8fHx8MTc2ODY1MDMwNHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt="Volunteers making a difference"
+              alt={t.heroAlt}
               className="rounded-2xl shadow-2xl w-full h-auto"
             />
           </div>
