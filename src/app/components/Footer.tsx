@@ -1,135 +1,43 @@
+import { Mail, Phone, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { useLocale } from "../i18n/context";
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { localeInfo } from "../i18n/locales";
 
 export function Footer() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+
   return (
-    <footer className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "var(--charity-dark-plum)" }}>
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          {/* Logo and About */}
-          <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-12 w-12 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-                <img src={logo} alt="" className="h-full w-full object-contain" />
-              </div>
-              <span className="text-xl text-white">
-                <bdi>Jeewana Lanka Foundation</bdi>
-              </span>
-            </div>
-            <p className="text-white opacity-90">
-              {t.footerText}
-            </p>
-            <div className="flex gap-4 pt-4">
-              <a
-                aria-label="Facebook"
-                href="#"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
-                style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
-              >
-                <Facebook aria-hidden="true" size={20} color="white" />
-              </a>
-              <a
-                aria-label="Twitter"
-                href="#"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
-                style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
-              >
-                <Twitter aria-hidden="true" size={20} color="white" />
-              </a>
-              <a
-                aria-label="Instagram"
-                href="#"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
-                style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
-              >
-                <Instagram aria-hidden="true" size={20} color="white" />
-              </a>
-              <a
-                aria-label="LinkedIn"
-                href="#"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
-                style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
-              >
-                <Linkedin aria-hidden="true" size={20} color="white" />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
+    <footer id="contact" className="editorial-footer">
+      <div className="editorial-shell">
+        <div className="editorial-footer-grid">
           <div>
-            <h3 className="text-lg mb-4 text-white">{t.quick}</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="#about"
-                  className="text-white opacity-90 hover:opacity-100 transition-opacity"
-                >
-                  {t.aboutUs}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#impact"
-                  className="text-white opacity-90 hover:opacity-100 transition-opacity"
-                >
-                  {t.impact}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#what-we-do"
-                  className="text-white opacity-90 hover:opacity-100 transition-opacity"
-                >
-                  {t.programs}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#donate"
-                  className="text-white opacity-90 hover:opacity-100 transition-opacity"
-                >
-                  {t.donate}
-                </a>
-              </li>
+            <a className="editorial-brand" href={localeInfo(locale).path}>
+              <img src={logo} alt="" width="46" height="46" />
+              <bdi>Jeewana Lanka Foundation</bdi>
+            </a>
+            <p>{t.footerText}</p>
+          </div>
+          <div>
+            <h2>{t.quick}</h2>
+            <ul>
+              <li><a href="#about">{t.aboutUs}</a></li>
+              <li><a href="#what-we-do">{t.programs}</a></li>
+              <li><a href="#impact">{t.impact}</a></li>
+              <li><a href="#donate">{t.donate}</a></li>
             </ul>
           </div>
-
-          {/* Contact */}
           <div>
-            <h3 className="text-lg mb-4 text-white">{t.contact}</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <MapPin size={20} color="white" className="flex-shrink-0 mt-1" />
-                <span className="text-white opacity-90">
-                  {t.address}
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone size={20} color="white" className="flex-shrink-0" />
-                <span className="text-white opacity-90">
-                  <a href="tel:+94771047330"><bdi>+94 77 104 7330</bdi></a>
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail size={20} color="white" className="flex-shrink-0" />
-                <span className="text-white opacity-90">
-                  <a href="mailto:info@jeewanalanka.org"><bdi>info@jeewanalanka.org</bdi></a>
-                </span>
-              </li>
-            </ul>
+            <h2>{t.contact}</h2>
+            <address>
+              <ul>
+                <li><MapPin aria-hidden="true" size={18} /><span>{t.address}</span></li>
+                <li><Phone aria-hidden="true" size={18} /><a href="tel:+94771047330"><bdi>+94 77 104 7330</bdi></a></li>
+                <li><Mail aria-hidden="true" size={18} /><a href="mailto:info@jeewanalanka.org"><bdi>info@jeewanalanka.org</bdi></a></li>
+              </ul>
+            </address>
           </div>
         </div>
-
-        <div
-          className="pt-8 text-center"
-          style={{ borderBlockStart: "1px solid rgba(255, 255, 255, 0.2)" }}
-        >
-          <p className="text-white opacity-75">
-            <bdi>© 2026 Jeewana Lanka Foundation.</bdi> {t.rights}
-          </p>
-        </div>
+        <p className="editorial-footer-end"><bdi>© 2026 Jeewana Lanka Foundation.</bdi> {t.rights}</p>
       </div>
     </footer>
   );
