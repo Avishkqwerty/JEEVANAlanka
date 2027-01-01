@@ -1,24 +1,27 @@
+import { useLocale } from "../i18n/context";
 import { Heart, Users, TrendingUp } from "lucide-react";
 
 export function OurImpact() {
+  const { locale, t } = useLocale();
+  const formatNumber = new Intl.NumberFormat(locale);
   const impacts = [
     {
       icon: Heart,
-      title: "Healthcare Access",
-      description: "Providing medical care and health education to underserved communities",
-      metric: "15,000+ patients served annually",
+      title: t.healthAccess,
+      description: t.healthImpact,
+      metric: t.healthMetric.replace("{n}", formatNumber.format(15000)),
     },
     {
       icon: Users,
-      title: "Community Development",
-      description: "Building stronger communities through sustainable programs",
-      metric: "50+ villages transformed",
+      title: t.communityDevelopment,
+      description: t.communityImpact,
+      metric: t.communityMetric.replace("{n}", formatNumber.format(50)),
     },
     {
       icon: TrendingUp,
-      title: "Economic Empowerment",
-      description: "Creating livelihood opportunities and skill development programs",
-      metric: "2,000+ families supported",
+      title: t.economic,
+      description: t.economicImpact,
+      metric: t.economicMetric.replace("{n}", formatNumber.format(2000)),
     },
   ];
 
@@ -27,10 +30,10 @@ export function OurImpact() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl mb-4" style={{ color: "var(--charity-dark-plum)" }}>
-            Our Impact
+            {t.impact}
           </h2>
           <p className="text-lg max-w-3xl mx-auto" style={{ color: "var(--charity-dark-plum)" }}>
-            Every contribution creates a ripple effect of positive change across Sri Lankan communities
+            {t.impactIntro}
           </p>
         </div>
 

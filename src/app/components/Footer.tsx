@@ -1,146 +1,121 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-} from "lucide-react";
 import logo from "@/assets/logo.png";
+import { useLocale } from "../i18n/context";
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 export function Footer() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+  const { t } = useLocale();
   return (
-    <footer
-      className="py-16 px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: "var(--charity-dark-plum)" }}
-    >
+    <footer className="py-16 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "var(--charity-dark-plum)" }}>
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-12 mb-12">
-          
           {/* Logo and About */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-12 w-12 rounded-full overflow-hidden flex items-center justify-center">
-                <img
-                  src={logo}
-                  alt="Jeewana Lanka Foundation Logo"
-                  className="h-full w-full object-contain"
-                />
+              <div className="h-12 w-12 shrink-0 rounded-full overflow-hidden flex items-center justify-center">
+                <img src={logo} alt="" className="h-full w-full object-contain" />
               </div>
               <span className="text-xl text-white">
-                Jeewana Lanka Foundation
+                <bdi>Jeewana Lanka Foundation</bdi>
               </span>
             </div>
-
             <p className="text-white opacity-90">
-              Transforming lives through compassion and sustainable development.
-              Together, we create lasting change across Sri Lankan communities.
+              {t.footerText}
             </p>
-
             <div className="flex gap-4 pt-4">
               <a
+                aria-label="Facebook"
                 href="#"
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
                 style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
               >
-                <Facebook size={20} color="white" />
+                <Facebook aria-hidden="true" size={20} color="white" />
               </a>
-
               <a
+                aria-label="Twitter"
                 href="#"
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
                 style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
               >
-                <Twitter size={20} color="white" />
+                <Twitter aria-hidden="true" size={20} color="white" />
               </a>
-
               <a
+                aria-label="Instagram"
                 href="#"
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
                 style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
               >
-                <Instagram size={20} color="white" />
+                <Instagram aria-hidden="true" size={20} color="white" />
               </a>
-
               <a
+                aria-label="LinkedIn"
                 href="#"
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:opacity-80"
                 style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
               >
-                <Linkedin size={20} color="white" />
+                <Linkedin aria-hidden="true" size={20} color="white" />
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg mb-4 text-white">Quick Links</h3>
+            <h3 className="text-lg mb-4 text-white">{t.quick}</h3>
             <ul className="space-y-3">
               <li>
-                <button
-                  onClick={() => scrollToSection("about")}
+                <a
+                  href="#about"
                   className="text-white opacity-90 hover:opacity-100 transition-opacity"
                 >
-                  About Us
-                </button>
+                  {t.aboutUs}
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("impact")}
+                <a
+                  href="#impact"
                   className="text-white opacity-90 hover:opacity-100 transition-opacity"
                 >
-                  Our Impact
-                </button>
+                  {t.impact}
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("what-we-do")}
+                <a
+                  href="#what-we-do"
                   className="text-white opacity-90 hover:opacity-100 transition-opacity"
                 >
-                  Programs
-                </button>
+                  {t.programs}
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("donate")}
+                <a
+                  href="#donate"
                   className="text-white opacity-90 hover:opacity-100 transition-opacity"
                 >
-                  Donate
-                </button>
+                  {t.donate}
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="text-lg mb-4 text-white">Contact Us</h3>
+            <h3 className="text-lg mb-4 text-white">{t.contact}</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <MapPin size={20} color="white" className="flex-shrink-0 mt-1" />
                 <span className="text-white opacity-90">
-                  No.27/G, Polhena Watta, Gangabada Road, Wewela, Piliyandala
+                  {t.address}
                 </span>
               </li>
-
               <li className="flex items-center gap-3">
                 <Phone size={20} color="white" className="flex-shrink-0" />
                 <span className="text-white opacity-90">
-                  +94 77 104 7330
+                  <a href="tel:+94771047330"><bdi>+94 77 104 7330</bdi></a>
                 </span>
               </li>
-
               <li className="flex items-center gap-3">
                 <Mail size={20} color="white" className="flex-shrink-0" />
                 <span className="text-white opacity-90">
-                  info@jeewanalanka.org
+                  <a href="mailto:info@jeewanalanka.org"><bdi>info@jeewanalanka.org</bdi></a>
                 </span>
               </li>
             </ul>
@@ -149,10 +124,10 @@ export function Footer() {
 
         <div
           className="pt-8 text-center"
-          style={{ borderTop: "1px solid rgba(255, 255, 255, 0.2)" }}
+          style={{ borderBlockStart: "1px solid rgba(255, 255, 255, 0.2)" }}
         >
           <p className="text-white opacity-75">
-            © 2026 Jeewana Lanka Foundation. All rights reserved.
+            <bdi>© 2026 Jeewana Lanka Foundation.</bdi> {t.rights}
           </p>
         </div>
       </div>
