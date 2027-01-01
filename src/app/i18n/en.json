@@ -9,7 +9,7 @@
   "donate": "Donate",
   "donateNow": "Donate Now",
   "learn": "Learn More",
-  "heroTitle": "Transforming Lives Through Compassion and Action",
+  "heroTitle": "Stronger communities. Brighter futures.",
   "heroText": "Jeewana Lanka Foundation is dedicated to empowering communities across Sri Lanka through education, healthcare, and sustainable development programs.",
   "heroAlt": "Volunteers making a difference",
   "aboutTitle": "About Jeewana Lanka Foundation",
@@ -62,5 +62,6 @@
   "rights": "All rights reserved.",
   "pageTitle": "Jeevana Lanka Foundation",
   "notFound": "Page not found",
-  "home": "Back to home"
+  "home": "Back to home",
+  "givingInstructions": "Request giving instructions"
 }

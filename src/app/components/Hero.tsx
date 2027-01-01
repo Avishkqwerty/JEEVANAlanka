@@ -1,60 +1,31 @@
+import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "../i18n/context";
+
 export function Hero() {
   const { t } = useLocale();
+
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "var(--charity-warm-white)" }}>
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <h1 className="text-4xl md:text-5xl leading-tight" style={{ color: "var(--charity-dark-plum)" }}>
-              {t.heroTitle}
-            </h1>
-            <p className="text-lg leading-relaxed" style={{ color: "var(--charity-text-secondary)" }}>
-              {t.heroText}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#donate"
-                className="px-8 py-3 rounded-lg text-white transition-all"
-                style={{
-                  backgroundColor: "var(--charity-plum)",
-                  boxShadow: "0 4px 12px rgba(155, 92, 119, 0.3)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "var(--charity-dark-plum)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "var(--charity-plum)";
-                }}
-              >
-                {t.donateNow}
-              </a>
-              <a
-                href="#about"
-                className="px-8 py-3 rounded-lg transition-all"
-                style={{
-                  backgroundColor: "var(--charity-warm-white)",
-                  border: "2px solid var(--charity-plum)",
-                  color: "var(--charity-plum)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = "var(--charity-blush-plum)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = "var(--charity-warm-white)";
-                }}
-              >
-                {t.learn}
-              </a>
-            </div>
+    <section className="editorial-hero" aria-labelledby="hero-title">
+      <div className="editorial-hero-inner">
+        <div className="editorial-hero-copy">
+          <h1 id="hero-title">{t.heroTitle}</h1>
+          <p>{t.heroText}</p>
+          <div className="editorial-actions">
+            <a className="editorial-button editorial-button-accent" href="#donate">
+              {t.donateNow}
+              <ArrowUpRight className="directional-icon" size={18} aria-hidden="true" />
+            </a>
+            <a className="editorial-button editorial-button-outline" href="#what-we-do">{t.work}</a>
           </div>
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1758599668429-121d54188b9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWlsaW5nJTIweW91dGglMjB2b2x1bnRlZXJzfGVufDF8fHx8MTc2ODY1MDMwNHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt={t.heroAlt}
-              className="rounded-2xl shadow-2xl w-full h-auto"
-            />
-          </div>
+        </div>
+        <div className="editorial-hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1758599668429-121d54188b9c?auto=format&fit=crop&w=1440&q=85"
+            srcSet="https://images.unsplash.com/photo-1758599668429-121d54188b9c?auto=format&fit=crop&w=640&q=82 640w, https://images.unsplash.com/photo-1758599668429-121d54188b9c?auto=format&fit=crop&w=1000&q=84 1000w, https://images.unsplash.com/photo-1758599668429-121d54188b9c?auto=format&fit=crop&w=1440&q=85 1440w"
+            sizes="(max-width: 720px) 100vw, (max-width: 1500px) 55vw, 835px"
+            alt={t.heroAlt}
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>

@@ -1,57 +1,32 @@
+import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "../i18n/context";
+
 export function About() {
   const { t } = useLocale();
+
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1618173887111-3ecfc91c41b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBtZW50b3JzaGlwJTIwd2FybXxlbnwxfHx8fDE3Njg2NTAzMDV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt={t.aboutAlt}
-              className="rounded-2xl shadow-xl w-full h-auto"
-            />
-          </div>
-          <div className="space-y-6">
-            <h2 className="text-3xl md:text-4xl" style={{ color: "var(--charity-dark-plum)" }}>
-              {t.aboutTitle}
-            </h2>
-            <p className="text-lg leading-relaxed" style={{ color: "var(--charity-text-secondary)" }}>
-              {t.aboutFirst}
-            </p>
-            <p className="text-lg leading-relaxed" style={{ color: "var(--charity-text-secondary)" }}>
-              {t.aboutSecond}
-            </p>
-            <div className="space-y-4 pt-4">
-              <div className="flex items-start gap-3">
-                <div
-                  className="w-2 h-2 rounded-full mt-2"
-                  style={{ backgroundColor: "var(--charity-plum)" }}
-                />
-                <p style={{ color: "var(--charity-text-primary)" }}>
-                  {t.aboutCommunity}
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <div
-                  className="w-2 h-2 rounded-full mt-2"
-                  style={{ backgroundColor: "var(--charity-plum)" }}
-                />
-                <p style={{ color: "var(--charity-text-primary)" }}>
-                  {t.aboutTransparency}
-                </p>
-              </div>
-              <div className="flex items-start gap-3">
-                <div
-                  className="w-2 h-2 rounded-full mt-2"
-                  style={{ backgroundColor: "var(--charity-plum)" }}
-                />
-                <p style={{ color: "var(--charity-text-primary)" }}>
-                  {t.aboutPartnerships}
-                </p>
-              </div>
-            </div>
-          </div>
+    <section id="about" className="editorial-section editorial-mission" aria-labelledby="about-title">
+      <div className="editorial-shell editorial-mission-grid">
+        <div className="editorial-mission-photo">
+          <img
+            src="https://images.unsplash.com/photo-1618173887111-3ecfc91c41b3?auto=format&fit=crop&w=1100&q=84"
+            alt={t.aboutAlt}
+            loading="lazy"
+            width="1100"
+            height="825"
+          />
+        </div>
+        <div className="editorial-mission-copy">
+          <h2 id="about-title">{t.aboutTitle}</h2>
+          <p>{t.aboutFirst}</p>
+          <p>{t.aboutSecond}</p>
+          <ul>
+            {[t.aboutCommunity, t.aboutTransparency, t.aboutPartnerships].map(text => <li key={text}>{text}</li>)}
+          </ul>
+          <a href="#what-we-do" className="editorial-text-link">
+            {t.programs}
+            <ArrowUpRight className="directional-icon" size={18} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

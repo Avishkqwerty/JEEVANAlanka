@@ -1,17 +1,22 @@
-import { Heart, CreditCard, Building } from "lucide-react";
+import { ArrowUpRight, CreditCard, Building } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useLocale } from "../i18n/context";
+
+const amounts = ["25", "50", "100", "250", "500"];
+const methods = [
+  { id: "card", icon: CreditCard },
+  { id: "bank", icon: Building },
+] as const;
 
 export function Donate() {
   const { locale, t } = useLocale();
   const [method, setMethod] = useState<"card" | "bank">();
   const [feedback, setFeedback] = useState<"invalidAmount" | "chooseMethod" | "unavailable">();
-  const [amount, setAmount] = useState("50");
-  const [customAmount, setCustomAmount] = useState("");
-
-  const predefinedAmounts = ["25", "50", "100", "250", "500"];
-
+  const [preset, selectPreset] = useState("50");
+  const [custom, setCustom] = useState("");
+  const amount = preset || custom;
   const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!/^\d+(?:\.\d{1,2})?$/.test(amount) || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
@@ -23,118 +28,57 @@ export function Donate() {
     }
   }
 
-  const [submitBefore, submitAfter] = t.submit.split("{amount}");
-
   return (
-    <section id="donate" className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: "var(--charity-plum)" }}>
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="flex justify-center mb-4">
-            <div
-              className="w-20 h-20 rounded-full flex items-center justify-center"
-              style={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
-            >
-              <Heart size={40} color="white" fill="white" />
-            </div>
-          </div>
-          <h2 className="text-3xl md:text-4xl mb-4 text-white">
-            {t.giveTitle}
-          </h2>
-          <p className="text-lg max-w-3xl mx-auto text-white opacity-90">
-            {t.giveIntro}
-          </p>
+    <section id="donate" className="editorial-section editorial-donate" aria-labelledby="giving-title">
+      <div className="editorial-shell editorial-donate-grid">
+        <div className="editorial-donate-copy">
+          <h2 id="giving-title">{t.giveTitle}</h2>
+          <p>{t.giveIntro}</p>
+          <p className="editorial-giving-note">{t.unavailable}</p>
+          <a href="mailto:info@jeewanalanka.org" className="editorial-text-link">
+            {t.contact}<ArrowUpRight className="directional-icon" size={18} aria-hidden="true" />
+          </a>
         </div>
-
-        <form noValidate onSubmit={submit} className="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl p-5 sm:p-8 md:p-12">
-          <div className="mb-8">
-            <label htmlFor="custom-donation" className="block mb-4" style={{ color: "var(--charity-dark-plum)" }}>
-              {t.amount}
-            </label>
-            <div className="grid grid-cols-3 md:grid-cols-5 gap-3 mb-4">
-              {predefinedAmounts.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  aria-pressed={amount === preset}
-                  onClick={() => {
-                    setAmount(preset);
-                    setCustomAmount("");
-                    setFeedback(undefined);
-                  }}
-                  className="py-3 px-4 rounded-lg transition-all"
-                  style={{
-                    backgroundColor: amount === preset ? "var(--charity-plum)" : "var(--charity-blush-plum)",
-                    color: amount === preset ? "white" : "var(--charity-dark-plum)",
-                    border: amount === preset ? "none" : "2px solid var(--charity-soft-plum)",
-                  }}
-                >
-                  <bdi>{currency.format(Number(preset))}</bdi>
+        <form noValidate onSubmit={submit} className="editorial-giving-form">
+          <fieldset>
+            <legend>{t.amount}</legend>
+            <div className="editorial-presets">
+              {amounts.map(value => (
+                <button key={value} type="button" aria-pressed={preset === value}
+                  onClick={() => { selectPreset(value); setCustom(""); setFeedback(undefined); }}>
+                  <bdi>{currency.format(Number(value))}</bdi>
                 </button>
               ))}
             </div>
+            <label className="sr-only" htmlFor="custom-donation">{t.custom}</label>
             <input
               id="custom-donation"
               type="number"
               inputMode="decimal"
               min="0.01"
               step="0.01"
-              aria-label={t.custom}
               aria-invalid={feedback === "invalidAmount"}
-              aria-describedby={feedback ? "donation-status" : undefined}
+              aria-describedby={feedback === "invalidAmount" ? "donation-status" : undefined}
               placeholder={t.custom}
-              value={customAmount}
-              onChange={(e) => {
-                setCustomAmount(e.target.value);
-                setAmount(e.target.value);
-                setFeedback(undefined);
-              }}
-              className="w-full py-3 px-4 rounded-lg"
-              style={{
-                border: "2px solid var(--charity-soft-plum)",
-                color: "var(--charity-text-primary)",
-              }}
+              value={custom}
+              onChange={event => { setCustom(event.target.value); selectPreset(""); setFeedback(undefined); }}
             />
-          </div>
-
-          <div className="space-y-4 mb-8">
-            <h3 className="text-lg" style={{ color: "var(--charity-dark-plum)" }}>
-              {t.methods}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <button type="button" aria-pressed={method === "card"} onClick={() => { setMethod("card"); setFeedback(undefined); }} className="flex items-center gap-3 p-4 rounded-lg transition-all hover:shadow-md aria-pressed:bg-[var(--charity-blush-plum)]" style={{ border: "2px solid var(--charity-soft-plum)" }}>
-                <CreditCard size={24} style={{ color: "var(--charity-plum)" }} />
-                <span style={{ color: "var(--charity-text-primary)" }}>{t.card}</span>
-              </button>
-              <button type="button" aria-pressed={method === "bank"} onClick={() => { setMethod("bank"); setFeedback(undefined); }} className="flex items-center gap-3 p-4 rounded-lg transition-all hover:shadow-md aria-pressed:bg-[var(--charity-blush-plum)]" style={{ border: "2px solid var(--charity-soft-plum)" }}>
-                <Building size={24} style={{ color: "var(--charity-plum)" }} />
-                <span style={{ color: "var(--charity-text-primary)" }}>{t.bank}</span>
-              </button>
+          </fieldset>
+          <fieldset>
+            <legend>{t.methods}</legend>
+            <div className="editorial-methods">
+              {methods.map(({ id, icon: Icon }) => (
+                <button key={id} type="button" aria-pressed={method === id}
+                  onClick={() => { setMethod(id); setFeedback(undefined); }}>
+                  <Icon size={19} aria-hidden="true" /><span>{t[id]}</span>
+                </button>
+              ))}
             </div>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full py-4 rounded-lg text-white text-lg transition-all"
-            style={{
-              backgroundColor: "var(--charity-plum)",
-              boxShadow: "0 4px 12px rgba(155, 92, 119, 0.3)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--charity-dark-plum)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "var(--charity-plum)";
-            }}
-          >
-            {submitBefore}<bdi>{currency.format(Number(amount) || 0)}</bdi>{submitAfter}
-          </button>
-
-          <p className="text-sm text-center mt-6" style={{ color: "var(--charity-text-secondary)" }}>
-            {t.unavailable}
-          </p>
-          <p id="donation-status" role="status" className="text-sm text-center mt-2">
+          </fieldset>
+          <button className="editorial-button editorial-button-accent" type="submit">{t.givingInstructions}</button>
+          <p id="donation-status" role="status">
             {feedback && feedback !== "unavailable" ? t[feedback] : null}
-            {feedback === "unavailable" ? <a className="underline" href="mailto:info@jeewanalanka.org">{t.contact}</a> : null}
+            {feedback === "unavailable" ? <a href="mailto:info@jeewanalanka.org">{t.contact}</a> : null}
           </p>
         </form>
       </div>

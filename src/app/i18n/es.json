@@ -9,7 +9,7 @@
   "donate": "Donar",
   "donateNow": "Donar ahora",
   "learn": "Más información",
-  "heroTitle": "Transformamos vidas con compasión y acción",
+  "heroTitle": "Comunidades más fuertes. Un futuro mejor.",
   "heroText": "Jeewana Lanka Foundation trabaja para fortalecer las comunidades de todo Sri Lanka mediante programas de educación, salud y desarrollo sostenible.",
   "heroAlt": "Personas voluntarias que marcan la diferencia",
   "aboutTitle": "Sobre Jeewana Lanka Foundation",
@@ -62,5 +62,6 @@
   "rights": "Todos los derechos reservados.",
   "pageTitle": "Jeevana Lanka Foundation – Apoyo a comunidades de Sri Lanka",
   "notFound": "Página no encontrada",
-  "home": "Volver al inicio"
+  "home": "Volver al inicio",
+  "givingInstructions": "Solicitar instrucciones para donar"
 }

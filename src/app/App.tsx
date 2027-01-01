@@ -13,7 +13,7 @@ export default function App({ locale, notFound = false }: { locale: Locale; notF
   const t = messages(locale);
   return (
     <LocaleContext.Provider value={locale}>
-      <div className="min-h-screen">
+      <div className="editorial-site min-h-screen">
         {notFound ? (
           <main className="max-w-7xl mx-auto px-4 py-20">
             <h1 className="text-4xl">{t.notFound}</h1>
@@ -24,10 +24,10 @@ export default function App({ locale, notFound = false }: { locale: Locale; notF
             <Navigation />
             <main>
               <Hero />
-              <About />
-              <OurImpact />
-              <WhatWeDo />
               <Statistics />
+              <About />
+              <WhatWeDo />
+              <OurImpact />
               <Donate />
             </main>
             <Footer />
