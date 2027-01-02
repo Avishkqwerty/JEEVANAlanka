@@ -12,6 +12,7 @@ export function Navigation() {
     { section: "about", label: t.about },
     { section: "impact", label: t.impact },
     { section: "what-we-do", label: t.work },
+    { section: "contact", label: t.contact },
   ];
 
   function renderLinks() {
